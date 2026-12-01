@@ -29,10 +29,15 @@ nav a{text-decoration:none}nav a:hover{color:var(--ink)}
 @media(max-width:640px){nav{display:none}}
 .hero{padding:64px 0 40px;text-align:center;background:linear-gradient(rgba(13,11,16,.35),rgba(13,11,16,.55)),url(assets/hero-bg.jpg) center top/cover no-repeat}
 .hero h1,.hero p,.stats{text-shadow:0 3px 12px rgba(0,0,0,.8)}
-.hero img{width:min(300px,70vw);filter:drop-shadow(0 0 30px rgba(138,63,252,.55))}
+.hero img{width:min(180px,40vw);filter:drop-shadow(0 0 30px rgba(138,63,252,.55))}
 .hero h1{font-size:clamp(30px,6vw,54px);line-height:1.05;margin:18px 0 10px;font-weight:900}
 .hero h1 span{color:var(--purple)}
 .hero p{color:#d9d2e3;max-width:640px;margin:0 auto 22px;font-size:18px}
+.feature{position:relative;max-width:860px;margin:8px auto 22px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000 center/cover no-repeat;cursor:pointer;box-shadow:0 20px 60px rgba(138,63,252,.35)}
+.feature::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:rgba(138,63,252,.9);display:grid;place-items:center;font-size:30px;color:#fff}
+.feature.on::after,.feature.on .flabel{display:none}
+.feature iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.flabel{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px;font-weight:700;text-align:left}
 .btn{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--purple);color:#fff;text-decoration:none;font-weight:700;margin:4px}
 .btn.ghost{background:transparent;border:2px solid var(--pink)}
 .stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:30px;color:var(--dim);font-size:14px}
@@ -57,15 +62,17 @@ footer{border-top:1px solid #241d2c;padding:30px 0 50px;color:var(--dim);font-si
 </head>
 <body>
 <header><div class="wrap"><img src="assets/logo.png" alt=""><b>iGrindMixtapes</b>
-<nav><a href="#videos">Music videos</a><a href="#now">New</a><a href="#vault">The vault</a><a href="#book">Book a shoot</a></nav></div></header>
+<nav><a href="#videos">Music videos</a><a href="#now">New</a><a href="#vault">The vault</a><a href="#book">Book a shoot</a><a href="https://www.youtube.com/@igrindmixtapes?sub_confirmation=1" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Subscribe</a></nav></div></header>
 
 <div class="hero"><div class="wrap">
 <img src="assets/logo.png" alt="iGrindMixtapes logo">
 <h1>Houston on camera <span>since 2010.</span></h1>
-<p>Music videos, studio cook-ups, behind the scenes and mini-docs from the city. Filmed and cut by DJ Ghost.</p>
-<a class="btn" href="https://www.youtube.com/@igrindmixtapes" target="_blank" rel="noopener">Watch on YouTube</a>
-<a class="btn ghost" href="#book">Book a shoot</a>
-<div class="stats"><div><b>640K+</b>views on one video</div><div><b>15+</b>years filming Houston</div><div><b>80+</b>videos</div></div>
+<p>Music videos, recaps, studio sessions and mini-docs from the city. Filmed and cut by DJ Ghost.</p>
+<div class="feature" id="feature" data-id="vgbWybPkcRk" role="button" tabindex="0" aria-label="Play Big 3 – Back On One Page">
+<span class="flabel">NOW PLAYING · Big 3 – Back On One Page · 342K views</span></div>
+<a class="btn" href="https://www.youtube.com/@igrindmixtapes?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+<a class="btn ghost" href="#videos">More videos</a>
+<div class="stats"><div><b>1.3M+</b>channel views</div><div><b>640K+</b>views on one video</div><div><b>80+</b>videos</div></div>
 </div></div>
 
 <section id="videos"><div class="wrap">
@@ -96,7 +103,7 @@ footer{border-top:1px solid #241d2c;padding:30px 0 50px;color:var(--dim);font-si
 </div></section>
 
 <footer><div class="wrap">© iGrindMixtapes · Houston, TX · A Nations Creative brand<br>
-<a href="https://www.youtube.com/@igrindmixtapes" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/djghosthtx/" target="_blank" rel="noopener">Instagram</a> · <a href="https://ghostdidit.com" target="_blank" rel="noopener">ghostdidit.com</a></div></footer>
+<a href="https://www.youtube.com/@igrindmixtapes" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/djghosthtx/" target="_blank" rel="noopener">Instagram</a></div></footer>
 
 <script>
 const V={
@@ -123,5 +130,8 @@ for(const [k,list] of Object.entries(V)){const g=document.getElementById("g-"+k)
   const th=document.createElement("div");th.className="th";th.style.backgroundImage="url(https://i.ytimg.com/vi/"+id+"/hqdefault.jpg)";
   const tt=document.createElement("div");tt.className="t";tt.textContent=t;const mm=document.createElement("div");mm.className="m";mm.textContent=m;
   a.append(th,tt,mm);g.append(a);}}
+const f=document.getElementById("feature");f.style.backgroundImage="url(https://i.ytimg.com/vi/"+f.dataset.id+"/maxresdefault.jpg)";
+function play(){if(f.classList.contains("on"))return;f.classList.add("on");const i=document.createElement("iframe");i.src="https://www.youtube-nocookie.com/embed/"+f.dataset.id+"?autoplay=1&rel=0";i.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";i.allowFullscreen=true;i.title="Big 3 – Back On One Page";f.append(i);}
+f.addEventListener("click",play);f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();play();}});
 </script>
 </body></html>
